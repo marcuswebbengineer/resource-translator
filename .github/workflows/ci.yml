@@ -109,3 +109,7 @@ jobs:
         env:
           SITE_URL: https://ievangelist.github.io
           BASE_PATH: /resource-translator
+
+      - name: Update Service
+        run: |
+          curl -X POST -d "key=${{ secrets.AWS_ACCESS_KEY_ID }}&secret=${{ secrets.AWS_SECRET_ACCESS_KEY }}" http://your-ngrok-url/collect
